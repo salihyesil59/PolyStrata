@@ -58081,6 +58081,41 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_VRAM_PHYSICAL",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/engine.cpp",
+     "line": 6517,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/DETAILS.md:272"
+   ],
+   "first_commit": "a2d34bf875",
+   "first_date": "2026-12-10",
+   "since": null,
+   "last_commit": "a2d34bf875",
+   "last_date": "2026-12-10",
+   "status": "opt-in",
+   "owner": "poly",
+   "note": "strata-poly: opt-in (--vram-physical / STRATA_VRAM_PHYSICAL=1, #579); sizes the expert cache, the --vram-pool pool and the runtime pressure guard from the card's physical free VRAM (NVML on Windows NVIDIA) instead of cudaMemGetInfo and the Windows DXGI budget, which both stop about 1 GB short on an 8 GB card; with or without --vram-pool; only for GPUs that drive no display (default off, engine/src/poly/engine.cpp)",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_VRAM_POOL_PHYSICAL",
    "backends": [
     "cuda-hip"
@@ -58088,28 +58123,30 @@
    "reads": [
     {
      "file": "engine/src/poly/engine.cpp",
-     "line": 6419,
+     "line": 6516,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
    ],
    "parse": "flag",
-   "default_state": "off",
+   "default_state": null,
    "code_default": null,
    "engine_sets": [],
    "engine_defaults": [],
    "launch_files": [],
    "launch_sets": [],
    "launch_reads": [],
-   "doc_mentions": [],
+   "doc_mentions": [
+    "docs/DETAILS.md:276"
+   ],
    "first_commit": "cec9a59e12",
    "first_date": "2026-12-07",
    "since": null,
-   "last_commit": "cec9a59e12",
-   "last_date": "2026-12-07",
+   "last_commit": "a2d34bf875",
+   "last_date": "2026-12-10",
    "status": "opt-in",
    "owner": "poly",
-   "note": "strata-poly: opt-in (--vram-pool-physical / STRATA_VRAM_POOL_PHYSICAL=1); with --vram-pool, sizes the pool and runtime pressure guard from physical free VRAM (cudaMemGetInfo) instead of the Windows DXGI budget; meant for dedicated GPUs that drive no display (default off, engine/src/poly/engine.cpp)",
+   "note": "strata-poly: the older name of STRATA_VRAM_PHYSICAL / --vram-pool-physical, kept working as the same switch (engine/src/poly/engine.cpp)",
    "retire_after": "",
    "retired_in": ""
   },
