@@ -4533,7 +4533,8 @@ def sha256_matches(s: Path, size: int, sha: str) -> bool:
 # code by; the families not listed are qwen35moe
 POLY_GGUF_ARCHS = {"glm": ("glm5-next", "glm5next"), "deepseek": ("deepseek4",), "lfm25": ("lfm2moe",),
                    "gemma4": ("gemma4",), "flint": ("flint",), "kolibri": ("kolibri1",), "clover": ("clover_moe",),
-                   "inkling": ("inkling2_loop", "inkling2")}
+                   "inkling": ("inkling2_loop", "inkling2"),
+                   "qwen4-poly": ("qwen4exp",)}
 
 
 def gguf_arch(s: Path) -> str:
@@ -4582,7 +4583,8 @@ def verify_poly_own(s: Path, size: int, sha: str, family: str) -> None:
     if mixed:
         fail(f"{s} stores its experts' gate and up with different types ({mixed}), which the strata-poly engine "
              "does not run: it computes the two as one", "use a quantization that keeps them alike, or one setup offers")
-    warn(f"{s.name} is not the file setup offers ({s.stat().st_size:,} bytes, not {size:,}): your own {arch} GGUF, "
+    offered = f", not {size:,}" if size else ""
+    warn(f"{s.name} is not the file setup offers ({s.stat().st_size:,} bytes{offered}): your own {arch} GGUF, "
          "run as it is; setup's RAM and VRAM estimates are the offered file's")
     mark(s, "own file")
 
@@ -11260,7 +11262,8 @@ def poly_setup(a, family, gpu, hip, cuda_tk, multi, ram, data, elsewhere, port, 
         if _sg:
             continue                    # user-supplied file: no sha256 to match
         elif a.gguf_dir:
-            verify_poly_own(s, *sha[s.name], family)
+            if s.name in sha or s == shards[0]:   # an own split GGUF: its later shards are not pinned and carry no architecture
+                verify_poly_own(s, *sha.get(s.name, (0, "")), family)
         else:
             verify_poly_download(s, *sha[s.name], family)
     if guesser is not None:
