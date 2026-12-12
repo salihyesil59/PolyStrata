@@ -2604,6 +2604,8 @@ void usage() {
                  "                         kept whole; else half of it after the first request)\n"
                  "  --adaptive-vram        require expert borrowing (automatic for compatible CUDA BasinKV with VMM)\n"
                  "  --no-adaptive-vram     keep the original reserve policy instead of lending up to half to experts\n"
+                 "  --vram-physical        size the expert cache and the pressure guard from the card's physical free VRAM\n"
+                 "                         (NVML) instead of the Windows DXGI budget; only for a GPU that drives no display\n"
                  "  --vram-pool            claim the card's VRAM once at load (what is free but for the reserve above,\n"
                  "                         which is then the margin left outside), keep it for the whole run and move\n"
                  "                         it between the expert cache and the attention caches as the context grows\n"
@@ -2873,6 +2875,13 @@ int main(int argc, char** argv) {
             o.adaptive_vram = a == "--adaptive-vram";
         }
         else if (a == "--vram-pool") o.vram_pool = true;
+        else if (a == "--vram-physical") {   // read by the engine as STRATA_VRAM_PHYSICAL (engine.cpp)
+#ifdef _WIN32
+            _putenv_s("STRATA_VRAM_PHYSICAL", "1");
+#else
+            std::fprintf(stderr, "strata-poly: --vram-physical is for Windows NVIDIA builds only: ignored\n");
+#endif
+        }
         else if (a == "--expert-profile") o.profile = val();
         else if (a == "--pinned-session") pinned = val();
         else if (a == "--pin-dir") pin_dir = val();

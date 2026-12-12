@@ -53494,6 +53494,46 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_VRAM_PHYSICAL",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/engine.cpp",
+     "line": 98,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 2880
+    }
+   ],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/DETAILS.md:477"
+   ],
+   "first_commit": "",
+   "first_date": "",
+   "since": "",
+   "last_commit": "",
+   "last_date": "",
+   "status": "opt-in",
+   "owner": "poly",
+   "note": "--vram-physical: the free VRAM from NVML, the DXGI budget not read (Windows, NVIDIA; a card that drives no display)",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_W4A8_CFG",
    "backends": [
     "cuda-hip"

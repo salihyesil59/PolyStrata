@@ -474,6 +474,11 @@ memory, the start looks normal, and only the speed collapses (see the history ta
   `Prefer No Sysmem Fallback` for the engine's executable.
 - Performance Monitor's `GPU Process Memory` counters did not separate fast from slow runs because they count deliberately
   pinned memory. Use the free line in the log.
+- `--vram-physical` (strata-poly, Windows, NVIDIA; the same as `STRATA_VRAM_PHYSICAL=1`) sizes the expert cache and the
+  pressure guard from the card's physical free VRAM, read through NVML, and does not read the Windows DXGI budget. Use it
+  only on a card that drives no display: on one that does, the cache can take memory the desktop needs and the driver
+  pages it to system memory. It is off by default. Unlike `STRATA_VRAM_FREE=device`, which can only lower the free
+  figure, it replaces it. Not measured here: speed with and without it, AMD cards, and Linux (it does nothing there).
 - A stall named "request" can be the OS paging the engine's own memory while it parks the outgoing conversation (the stage
   reads `request: parking the previous conversation`). The cure is memory: a smaller `--resident-budget-gib`, a smaller
   `--conversation-cache-mib`, or the pagefile on an SSD.
